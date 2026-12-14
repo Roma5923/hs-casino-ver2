@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>협성카지노</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f1ea;--card:#fff;--tx:#1d1b16;--mut:#6b675c;--bd:#ddd6c6;--gold:#b8860b;--red:#d62828;--grn:#1f8f55}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14110d;--card:#211c15;--tx:#f3ecdc;--mut:#a79f8c;--bd:#3a3226;--gold:#e5b84b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14110d;--card:#211c15;--tx:#f3ecdc;--mut:#a79f8c;--bd:#3a3226;--gold:#e5b84b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:15px}
+#app{max-width:560px;margin:0 auto;padding:10px 12px 40px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.logo{font-size:18px;color:var(--gold);flex:1}
+.code{font-weight:700;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--gold);color:#1d1403;font-weight:700}
+button.sm{padding:5px 10px;font-size:13px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+button.red{background:var(--red);color:#fff}button.grn{background:var(--grn);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+input{font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:10px}
+.card h3{margin:0 0 8px;font-size:15px}
+.mut{color:var(--mut);font-size:13px}.c{text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.banner{border-radius:12px;padding:10px 12px;background:var(--card);border:1px solid var(--bd);font-weight:700;text-align:center}
+.banner.mine{background:var(--gold);color:#1d1403;animation:pulse 1.4s infinite}
+.last{margin-top:6px;text-align:center;font-size:14px}
+.tbl{position:relative;width:100%;aspect-ratio:1/1;min-height:330px;margin-top:6px}
+.felt{position:absolute;inset:7% 2%;border-radius:50%;background:radial-gradient(#238a57,#0e4429);border:7px solid #6b4423;box-shadow:inset 0 0 40px #0007}
+.mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;width:42%}
+.mid .pt{font-size:12px;opacity:.8}.mid .pv{font-size:26px;font-weight:800;color:#ffd966}.mid .tb{font-size:12px;margin-top:4px;background:#0006;border-radius:8px;padding:3px 6px;display:inline-block}
+.seat{position:absolute;transform:translate(-50%,-50%);min-width:78px;max-width:96px;text-align:center;background:#1c1710ee;color:#f3ecdc;border:2px solid #5b4d36;border-radius:12px;padding:5px 6px;font-size:12px}
+.seat .nm{font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat .bt{color:#ffd966;font-weight:800}
+.seat.turn{border-color:#ffd966;box-shadow:0 0 14px #ffd966aa}
+.seat.me{border-color:#7fd1ff}.seat.me.turn{border-color:#ffd966}
+.seat.me.turn .nm{animation:glow 1.1s infinite}
+.seat.fold{opacity:.45}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:0 5px;background:#444;color:#fff}.tag.r{background:var(--red)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btns small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{flex:1;padding:8px 4px;font-size:13px}
+.pl{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--bd)}.pl span{flex:1}.pl button{flex:0 0 auto;padding:5px 10px;font-size:13px}
+.win{padding:7px 10px;font-size:13px;flex:0 0 auto}.win.on{background:var(--grn);color:#fff}
+.flash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#d62828e6;color:#fff;animation:fl .35s 6;pointer-events:none;text-align:center}
+.flash.win{background:#1f8f55e6;animation:none}
+.fb{font-size:15vw;font-weight:900;text-shadow:0 4px 0 #0005}.fs{font-size:20px;font-weight:700;margin-top:8px;padding:0 20px}
+@keyframes fl{50%{background:#7a0000f0;transform:scale(1.03)}}
+@keyframes pulse{50%{transform:scale(1.02);box-shadow:0 0 18px var(--gold)}}
+@keyframes glow{50%{color:#ffd966;text-shadow:0 0 10px #ffd966}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+/* ================== 1) 여기에 파이어베이스 설정을 붙여넣으세요 ==================
+   Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹) → SDK 설정 및 구성 → firebaseConfig 값 */
+const firebaseConfig = {
+  apiKey: "AIzaSyAJ9YR9jZLEoCjV0laEn9cLSN-FaslBotY",
+  authDomain: "hs-casino-ver2.firebaseapp.com",
+  databaseURL: "https://hs-casino-ver2-default-rtdb.firebaseio.com",
+  projectId: "hs-casino-ver2",
+  storageBucket: "hs-casino-ver2.firebasestorage.app",
+  messagingSenderId: "655144281021",
+  appId: "1:655144281021:web:9ea073f9f699b8607628d4",
+  measurementId: "G-VTXM2R45QG"
+};
+/* ================== 2) Firestore 보안 규칙 (콘솔 → Firestore → 규칙) ==================
+   로그인이 없으니 rooms 아래만 누구나 읽고 쓰게 열어두는 간단 버전입니다.
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /rooms/{document=**} { allow read, write: if true; }
+     }
+   }
+   ====================================================================== */
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+let fs=null;
+const configured=!String(firebaseConfig.apiKey).startsWith("YOUR");
+if(configured){try{fs=getFirestore(initializeApp(firebaseConfig))}catch(e){fs=null}}
+const snap=s=>({exists:s.exists(),data:()=>s.data()});
+const fdb=fs&&{
+  doc:p=>{const r=doc(fs,p);return{
+    get:async()=>snap(await getDoc(r)),
+    set:d=>setDoc(r,d),update:d=>updateDoc(r,d),
+    onSnapshot:(n,e)=>onSnapshot(r,s=>n(snap(s)),e)}},
+  collection:p=>({onSnapshot:(n,e)=>onSnapshot(collection(fs,p),q=>n({docs:q.docs.map(d=>({id:d.id,data:()=>d.data()}))}),e)})
+};
+const app=document.getElementById('app');
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const x in a||{}){const v=a[x];if(x==='class')e.className=v;else if(x.slice(0,2)==='on')e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e};
+const fmt=n=>Number(n||0).toLocaleString('ko-KR');
+const pidOf=n=>Array.from(new TextEncoder().encode(n)).map(b=>b.toString(16).padStart(2,'0')).join('');
+const ls={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let db=null,ctx=null;
+let S={code:null,name:'',pid:'',room:null,players:[],unsubs:[],raise:0,give:10000,settling:false,winners:new Set(),seen:undefined,prevTurn:null,err:''};
+const roomRef=()=>db.doc('rooms/'+S.code);
+const plRef=id=>db.doc('rooms/'+S.code+'/players/'+id);
+const me=()=>S.players.find(p=>p.id===S.pid);
+const isHost=()=>S.room&&S.room.host===S.pid;
+const nameOf=id=>{const p=S.players.find(x=>x.id===id);return p?p.name:'?'};
+const elig=p=>!p.folded&&p.chips>0;
+const needs=(p,seq,top)=>elig(p)&&(p.actedSeq!==seq||p.rb<top);
+function nextTurn(list,from,seq,top){if(list.filter(p=>!p.folded).length<=1)return null;const n=list.length;for(let i=1;i<=n;i++){const p=list[(from+i+n)%n];if(needs(p,seq,top))return p.id}return null}
+function beep(f,d){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+function flash(cls,big,small){const o=h('div',{class:'flash '+cls},h('div',{class:'fb'},big),h('div',{class:'fs'},small));document.body.append(o);setTimeout(()=>o.remove(),2800)}
+
+/* ---------- 시작 화면 ---------- */
+function home(){
+  const nm=h('input',{placeholder:'내 이름 (예: 철수)',maxlength:'10',value:ls.get('hc_name')});
+  const cd=h('input',{placeholder:'방 번호 4자리',inputmode:'numeric',maxlength:'4',value:ls.get('hc_code')});
+  const msg=h('p',{class:'mut c'},db?S.err:'실시간 저장 기능을 불러오는 중…');
+  const go=async(create)=>{
+    const name=nm.value.trim();if(!name){msg.textContent='이름을 입력해 주세요';return}
+    if(!db){msg.textContent='아직 연결 중이에요. 잠시 후 다시 눌러주세요';return}
+    ls.set('hc_name',name);
+    try{
+      let code=cd.value.trim();
+      if(create){code=String(Math.floor(1000+Math.random()*9000));
+        await db.doc('rooms/'+code).set({host:pidOf(name),hostName:name,phase:'lobby',turn:null,topBet:0,seq:0,last:null});
+      }else{if(!/^\d{4}$/.test(code)){msg.textContent='방 번호 4자리를 입력해 주세요';return}
+        const s=await db.doc('rooms/'+code).get();if(!s.exists){msg.textContent='그런 방이 없어요';return}}
+      ls.set('hc_code',code);await enter(code,name);
+    }catch(e){msg.textContent='연결 실패: '+(e&&e.message||'권한이 없을 수 있어요')}
+  };
+  app.replaceChildren(h('div',{class:'c',style:'margin:40px 0 20px'},h('div',{style:'font-size:56px'},'🎰'),h('h1',{style:'color:var(--gold);margin:6px 0'},'협성카지노'),h('div',{class:'mut'},'칩 배팅 전용 테이블 · 카드는 직접!')),
+    h('div',{class:'card'},nm,h('div',{style:'height:8px'}),h('button',{style:'width:100%',onclick:()=>go(true)},'🎩 방 만들기 (내가 방장·딜러)')),
+    h('div',{class:'card'},cd,h('div',{style:'height:8px'}),h('button',{class:'g',style:'width:100%',onclick:()=>go(false)},'방 들어가기 (참가자)')),
+    msg,h('p',{class:'mut c'},'같은 방 번호 + 같은 이름으로 다시 들어오면 모아둔 칩이 그대로 남아 있어요.'));
+}
+async function enter(code,name){
+  S.code=code;S.name=name;S.pid=pidOf(name);S.seen=undefined;S.raise=0;S.settling=false;S.winners=new Set();S.room=null;S.players=[];
+  const rs=await roomRef().get();const r=rs.data();
+  if(r.host!==S.pid){const ps=await plRef(S.pid).get();
+    if(!ps.exists)await plRef(S.pid).set({name,chips:0,bet:0,rb:0,folded:r.phase==='playing',actedSeq:-1,joined:Date.now()})}
+  shell();
+  S.unsubs=[roomRef().onSnapshot(s=>{if(!s.exists){leave();return}S.room=s.data();events();render()}),
+    db.collection('rooms/'+code+'/players').onSnapshot(q=>{S.players=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.joined-b.joined||(a.id<b.id?-1:1));render()})];
+}
+function leave(){S.unsubs.forEach(u=>u());S.unsubs=[];S.code=null;S.err='';home()}
+function shell(){app.replaceChildren(h('div',{id:'top'}),h('div',{id:'banner'}),h('div',{id:'table'}),h('div',{id:'act'}),h('div',{id:'host'}))}
+
+/* ---------- 알림 ---------- */
+function events(){const r=S.room;if(!r)return;const l=r.last;
+  if(S.seen===undefined){S.seen=l?l.ts:0;S.prevTurn=r.turn;return}
+  if(l&&l.ts!==S.seen){S.seen=l.ts;
+    if(l.type==='raise'){flash('raise',l.all?'💥 ALL IN!':'🔥 RAISE!',l.name+' 님이 총 '+fmt(l.total)+'(으)로 올렸어요!');beep(660,.15);setTimeout(()=>beep(880,.3),170)}
+    else if(l.type==='win')flash('win','🏆 '+l.name,'+'+fmt(l.amt)+' 칩 획득!')}
+  if(r.turn===S.pid&&S.prevTurn!==S.pid){beep(520,.12);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+  S.prevTurn=r.turn}
+function lastText(l){if(!l)return '';const t=l.type;
+  if(t==='start')return '🎬 새 게임이 시작됐어요';if(t==='round')return '➡️ 새 베팅 라운드';if(t==='refund')return '↩️ 판이 취소되어 칩을 돌려받았어요';
+  if(t==='win')return '🏆 '+l.name+' 승리 +'+fmt(l.amt);
+  if(t==='fold')return '직전: '+l.name+' → 다이';if(t==='check')return '직전: '+l.name+' → 체크(패스)';
+  if(t==='raise')return '직전: 🔥 '+l.name+' 레이스! 이번 라운드 총 '+fmt(l.total);
+  return '직전: '+l.name+' → 콜 '+fmt(l.amt)+' (이번 라운드 총 '+fmt(l.total)+')'}
+
+/* ---------- 화면 그리기 ---------- */
+function render(){
+  if(!S.code||!S.room)return;
+  const r=S.room,m=me(),host=isHost();
+  $id('top').replaceChildren(h('b',{class:'logo'},'🎰 협성카지노'),h('span',{class:'code'},'방 '+S.code),h('button',{class:'sm',onclick:leave},'나가기'));
+  let t,cls='banner';
+  if(r.phase==='lobby')t=host?'칩을 나눠주고 [게임 시작]을 누르세요':'딜러가 칩을 나눠주고 시작하길 기다려요…';
+  else if(!r.turn)t='이번 베팅이 끝났어요. 딜러가 다음 진행을 해요';
+  else if(r.turn===S.pid){t='🔔 내 차례예요! 아래에서 고르세요';cls+=' mine'}
+  else t='지금 '+nameOf(r.turn)+' 님 차례';
+  $id('banner').replaceChildren(h('div',{class:cls},t),h('div',{class:'last'},lastText(r.last)));
+  drawTable();
+  const typing=document.activeElement&&document.activeElement.tagName==='INPUT'&&app.contains(document.activeElement);
+  if(!typing){drawAct();drawHost()}
+}
+const $id=i=>document.getElementById(i);
+function drawTable(){
+  const r=S.room,n=S.players.length,pot=S.players.reduce((a,p)=>a+(p.bet||0),0);
+  let mi=S.players.findIndex(p=>p.id===S.pid);if(mi<0)mi=0;
+  const box=h('div',{class:'tbl'},h('div',{class:'felt'}),
+    h('div',{class:'mid'},h('div',{class:'pt'},'🪙 테이블 총 배팅'),h('div',{class:'pv'},fmt(pot)),
+      r.phase==='playing'?h('div',{class:'tb'},'이번 라운드 최고 '+fmt(r.topBet)):h('div',{class:'tb'},'🎩 딜러 '+r.hostName)));
+  S.players.forEach((p,i)=>{
+    const a=Math.PI/2+(i-mi)*2*Math.PI/n,x=50+41*Math.cos(a),y=50+39*Math.sin(a);
+    const st=[];if(r.phase==='playing'){if(p.folded)st.push(h('span',{class:'tag'},'다이'));else if(p.chips===0&&p.bet>0)st.push(h('span',{class:'tag r'},'올인'))}
+    box.append(h('div',{class:'seat'+(r.turn===p.id?' turn':'')+(p.id===S.pid?' me':'')+(p.folded&&r.phase==='playing'?' fold':''),style:`left:${x}%;top:${y}%`},
+      h('div',{class:'nm'},(p.id===S.pid?'★ ':'')+p.name),h('div',null,'💰 '+fmt(p.chips)),
+      r.phase==='playing'?h('div',{class:'bt'},'베팅 '+fmt(p.bet)):null,st))});
+  if(!n)box.append(h('div',{class:'mid',style:'top:75%;color:#fff;font-size:13px'},'아직 참가자가 없어요. 방 번호 '+S.code+' 를 알려주세요'));
+  $id('table').replaceChildren(box)}
+function drawAct(){
+  const el=$id('act'),r=S.room,m=me();el.replaceChildren();
+  if(isHost()||!m)return;
+  if(r.phase!=='playing'){el.append(h('div',{class:'card c mut'},'내 칩 💰 '+fmt(m.chips)));return}
+  if(m.folded){el.append(h('div',{class:'card c mut'},'이번 판은 다이(포기)했어요. 구경만 해요 👀'));return}
+  if(r.turn!==S.pid){el.append(h('div',{class:'card c mut'},'내 칩 💰 '+fmt(m.chips)+' · 내 이번 라운드 베팅 '+fmt(m.rb)+' — 아직 내 차례가 아니에요'));return}
+  const call=Math.min(r.topBet-m.rb,m.chips),need=r.topBet-m.rb;
+  const rs=Math.max(0,Math.min(S.raise,m.chips-need)),total=m.rb+need+rs;
+  const q=[100,500,1000,5000,10000];
+  const prev=r.last&&r.last.name?r.last.name+' 님이 '+(r.last.type==='fold'||r.last.type==='check'?lastText(r.last).replace('직전: ',''):'이번 라운드 총 '+fmt(r.last.total)+'을(를) 걸었어요'):'';
+  el.append(h('div',{class:'card'},
+    h('h3',null,'내 선택 (내 칩 💰 '+fmt(m.chips)+')'),
+    h('div',{class:'mut'},prev),
+    h('div',{style:'margin:4px 0;font-weight:700'},need>0?'따라가려면 '+fmt(need)+' 더 내야 해요':'아무도 안 올렸어요. 그냥 패스(체크)해도 돼요'),
+    h('div',{class:'btns'},
+      need>0?btn('콜','grn',()=>act('call'),m.chips<=0,'따라가기 '+fmt(call)):btn('체크','grn',()=>act('check'),false,'넘어가기'),
+      btn('다이','g',()=>act('fold'),false,'이번 판 포기'),
+      btn('올인','red',()=>act('allin'),m.chips<=0,'전부 걸기 '+fmt(m.chips))),
+    h('div',{style:'margin-top:12px;font-weight:700'},'🔥 레이스 (판돈 올리기): +'+fmt(rs)+' 더 올림 → 내 총 '+fmt(total)),
+    h('div',{class:'chips'},q.map(v=>h('button',{class:'g',onclick:()=>{S.raise+=v;drawAct()}},'+'+fmt(v))),h('button',{class:'sm',onclick:()=>{S.raise=0;drawAct()}},'초기화')),
+    h('div',{style:'margin-top:8px'},h('button',{class:'red',style:'width:100%',disabled:rs<=0||need+rs>m.chips,onclick:()=>act('raise',rs)},'레이스! 총 '+fmt(total)+'(으)로 올리기'))))}
+const btn=(l,c,f,d,s)=>h('button',{class:c,disabled:d,onclick:f},l,h('small',null,s||''));
+
+async function act(type,raiseBy){
+  const r=S.room,m=me();if(!m||r.turn!==S.pid)return;
+  let pay=0,seq=r.seq,top=r.topBet,fold=false,all=false;const need=top-m.rb;
+  if(type==='fold')fold=true;else if(type==='call')pay=Math.min(need,m.chips);
+  else if(type==='raise')pay=Math.min(need+raiseBy,m.chips);else if(type==='allin'){pay=m.chips;all=true}
+  const nrb=m.rb+pay,isR=nrb>top;if(isR){top=nrb;seq++}
+  const nm={...m,chips:m.chips-pay,bet:m.bet+pay,rb:nrb,folded:fold,actedSeq:seq};
+  const list=S.players.map(p=>p.id===m.id?nm:p);
+  const turn=nextTurn(list,list.findIndex(p=>p.id===m.id),seq,top);
+  S.raise=0;
+  const last={type:isR?'raise':(type==='allin'?'call':type),all:all&&isR,name:m.name,amt:pay,total:nrb,ts:Date.now()};
+  try{await Promise.all([plRef(m.id).update({chips:nm.chips,bet:nm.bet,rb:nm.rb,folded:fold,actedSeq:seq}),roomRef().update({turn,topBet:top,seq,last})])}catch(e){S.err='저장 실패';}
+}
+
+/* ---------- 딜러 패널 ---------- */
+function btnG(l,c,f,d){return h('button',{class:c,disabled:d,onclick:f},l)}
+function drawHost(){
+  const el=$id('host'),r=S.room;el.replaceChildren();if(!isHost())return;
+  const amt=h('input',{type:'number',min:'0',value:S.give,oninput:e=>{S.give=Math.max(0,+e.target.value||0)},onblur:()=>render()});
+  const card=h('div',{class:'card'},h('h3',null,'🎩 딜러 패널'),h('div',{class:'mut'},'나눠줄 칩 금액'),amt,
+    h('div',{class:'row',style:'margin-top:8px'},btnG('모두에게 주기','',()=>give(S.players.map(p=>p.id),S.give),!S.players.length)));
+  S.players.forEach(p=>card.append(h('div',{class:'pl'},h('span',null,p.name+' · 💰 '+fmt(p.chips)),
+    h('button',{class:'sm',onclick:()=>give([p.id],S.give)},'+ 주기'),h('button',{class:'sm',onclick:()=>give([p.id],-S.give)},'− 회수'))));
+  el.append(card);
+  const g=h('div',{class:'card'});
+  if(r.phase==='lobby'){
+    const ok=S.players.filter(p=>p.chips>0).length>=2;
+    g.append(h('h3',null,'게임'),btnG('▶ 게임 시작 (칩 있는 사람만 참여)','grn',startGame,!ok),h('div',{class:'mut',style:'margin-top:6px'},ok?'':'칩을 가진 참가자가 2명 이상 필요해요'))}
+  else{
+    g.append(h('h3',null,'게임 진행'),h('div',{class:'row'},
+      btnG('➡ 다음 라운드',r.turn?'g':'grn',nextRound),btnG('🏁 게임 종료·정산','red',()=>{S.settling=true;S.winners=new Set();drawHost()}),btnG('↩ 판 취소(환불)','g',refund)));
+    if(S.settling){const w=h('div',{class:'card',style:'margin-top:10px'},h('div',{style:'font-weight:700'},'이긴 사람을 고르세요 (여러 명이면 똑같이 나눠요)'));
+      S.players.filter(p=>p.bet>0||!p.folded).forEach(p=>w.append(h('div',{class:'pl'},h('span',null,p.name+(p.folded?' (다이)':'')),
+        h('button',{class:'win'+(S.winners.has(p.id)?' on':''),onclick:()=>{S.winners.has(p.id)?S.winners.delete(p.id):S.winners.add(p.id);drawHost()}},S.winners.has(p.id)?'✔ 승리':'선택'))));
+      w.append(h('div',{class:'row',style:'margin-top:8px'},btnG('정산하기','grn',settle,!S.winners.size),btnG('취소','g',()=>{S.settling=false;drawHost()})));g.append(w)}}
+  el.append(g)}
+const all=f=>Promise.all(f).catch(()=>{});
+const give=(ids,v)=>all(ids.map(id=>{const p=S.players.find(x=>x.id===id);return plRef(id).update({chips:Math.max(0,p.chips+v)})}));
+async function startGame(){
+  const list=S.players.map(p=>({...p,bet:0,rb:0,folded:p.chips<=0,actedSeq:-1}));
+  const turn=nextTurn(list,-1,1,0);
+  await all([...list.map(p=>plRef(p.id).update({bet:0,rb:0,folded:p.folded,actedSeq:-1})),roomRef().update({phase:'playing',seq:1,topBet:0,turn,last:{type:'start',ts:Date.now()}})])}
+async function nextRound(){
+  const seq=S.room.seq+1,list=S.players.map(p=>({...p,rb:0,actedSeq:-1}));
+  const turn=nextTurn(list,-1,seq,0);
+  await all([...list.map(p=>plRef(p.id).update({rb:0,actedSeq:-1})),roomRef().update({seq,topBet:0,turn,last:{type:'round',ts:Date.now()}})])}
+async function refund(){
+  await all([...S.players.map(p=>plRef(p.id).update({chips:p.chips+p.bet,bet:0,rb:0,folded:false,actedSeq:-1})),roomRef().update({phase:'lobby',turn:null,topBet:0,seq:0,last:{type:'refund',ts:Date.now()}})]);S.settling=false}
+async function settle(){
+  const ws=S.players.filter(p=>S.winners.has(p.id)),pot=S.players.reduce((a,p)=>a+p.bet,0);
+  const sh=Math.floor(pot/ws.length),rem=pot-sh*ws.length;
+  await all([...S.players.map(p=>{const wi=ws.findIndex(w=>w.id===p.id);const add=wi<0?0:sh+(wi===0?rem:0);
+    return plRef(p.id).update({chips:p.chips+add,bet:0,rb:0,folded:false,actedSeq:-1})}),
+    roomRef().update({phase:'lobby',turn:null,topBet:0,seq:0,last:{type:'win',name:ws.map(w=>w.name).join(', '),amt:sh,ts:Date.now()}})]);S.settling=false}
+
+/* ---------- 시작 ---------- */
+db=fdb||null;
+if(!db)S.err=configured?'파이어베이스 연결에 실패했어요. 설정값을 확인하세요':'코드 상단의 firebaseConfig에 파이어베이스 설정을 넣어주세요';
+home();
+</script>
+</body>
+</html>
